@@ -1,0 +1,124 @@
+/* One screen, shared by the welcome and the four page transitions. */
+:root {
+  --glide:cubic-bezier(.22,1,.36,1);
+}
+html.starting::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:#0d0d0d;
+  z-index:90;
+  pointer-events:none;
+}
+html.moving { overflow:hidden }
+.veil {
+  --surface:#2b2926;
+  position:fixed;
+  inset:-1px;
+  z-index:100;
+  background:var(--surface);
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+  touch-action:none;
+  user-select:none;
+  overscroll-behavior:contain;
+}
+.veil.welcome {cursor:pointer;background:#0d0d0d}
+.veil.welcome .line,.veil.welcome .lip {display:none}
+.veil.welcome canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* The same edge folds out from either side. Each step stays horizontal. */
+.veil .lip {
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  width:100%;
+  height:min(13.5vw,22vh);
+  background:var(--surface);
+  transform:scaleY(0);
+  transform-origin:50% 0;
+  clip-path:polygon(
+    0 0,100% 0,100% 16%,95% 16%,95% 33%,89% 33%,89% 50%,
+    82% 50%,82% 67%,74% 67%,74% 84%,64% 84%,64% 100%,
+    36% 100%,36% 84%,26% 84%,26% 67%,18% 67%,18% 50%,
+    11% 50%,11% 33%,5% 33%,5% 16%,0 16%
+  );
+}
+.veil .north {top:1px;scale:1 -1}
+.veil .south {top:calc(100% - 1px)}
+.veil .line {
+  grid-area:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.24em;
+  color:var(--paper);
+  font:700 min(9.75vw,17vh,174px)/1.25 var(--copy);
+  letter-spacing:-.018em;
+  font-kerning:none;
+  white-space:nowrap;
+  padding:.07em .12em .12em;
+  overflow:hidden;
+}
+.veil .dot {
+  display:block;
+  width:.145em;
+  aspect-ratio:1;
+  background:currentColor;
+}
+.veil .words {display:grid;place-items:center}
+.veil .word {grid-area:1/1}
+.veil .word:only-child {opacity:1}
+.glyph {display:inline-block;white-space:pre}
+@media (max-width:760px) {
+  .veil .line {font-size:min(16vw,15vh)}
+  .veil .lip {height:min(24vw,18vh)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* Clip the rolling labels to their own line. Anchor hit areas stay fixed. */
+  nav .label {display:block;white-space:nowrap;overflow:hidden;padding:.08em 0;line-height:1.35}
+  nav .glyph {
+    position:relative;
+    display:inline-block;
+    transition:transform .41s var(--glide);
+    transition-delay:calc(var(--back) * 13ms);
+  }
+  nav .glyph::after {
+    content:attr(data-letter);
+    position:absolute;
+    inset:100% auto auto 0;
+    color:var(--paper);
+  }
+  html.moving nav .glyph {transition:none}
+  header nav a::after {
+    background:var(--paper);
+    transform:scaleX(0);
+    transform-origin:right;
+    transition:transform .38s var(--glide);
+  }
+  header nav a[aria-current]::after,
+  header nav a:is(:hover,:focus-visible)::after {transform:scaleX(1);transform-origin:left}
+  footer nav a:hover {text-decoration:none}
+  .tiles>a,.action,.codes button,.codes strong,.codes em,.shot img,.agency-site img {
+    transition:translate .44s var(--glide),border-color .32s,background-color .32s,color .32s,scale .55s var(--glide);
+  }
+  .codes strong,.codes em {display:block}
+  .action:active,.codes button:active {scale:.97}
+  .rule.entered::after {animation:draw-rule .9s var(--glide) backwards;transform-origin:left}
+  @keyframes draw-rule {from{transform:scaleX(0)}}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  nav a:hover .glyph {transform:translateY(-100%);transition-delay:calc(var(--order) * 13ms)}
+  .tiles>a:hover {translate:0 -.35rem}
+  .shot img:hover,.agency-site img:hover {scale:1.018}
+  .codes a:hover strong,.codes a:hover em {translate:.45rem 0}
+  .action:not(.rule .action):hover {translate:0 -.16rem}
+}
+@media (prefers-reduced-motion:reduce), print {
+  html.starting::before,.veil,nav .glyph::after {display:none!important}
+  html.moving {overflow:visible}
+}
+h1.display {font-kerning:none}
+h1 .run {display:block;clip-path:inset(-5.5% -3%);white-space:nowrap}
+main[tabindex="-1"]:focus,.case[tabindex="-1"]:focus {outline:0}
+@media (min-width:761px){html{scrollbar-gutter:stable}}

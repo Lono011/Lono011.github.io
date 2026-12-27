@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="description" content="Lono — Web developer. Booking platforms, Telegram bots and admin dashboards.">
+  <title>Lono — Web Developer</title>
+  <link rel="preload" as="image" href="assets/portrait-grid.png">
+  <link rel="icon" href="assets/lono.svg">
+  <link rel="preload" href="assets/LonoDisplay-Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/LonoText-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/LonoText-Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="motion.css">
+  <script>
+    if (!location.hash && matchMedia('(prefers-reduced-motion:no-preference)').matches &&
+        document.documentElement.animate && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('starting');
+      setTimeout(() => document.documentElement.classList.remove('starting'), 4500);
+    }
+  </script>
+  <script defer src="portfolio.js"></script>
+</head>
+<body class="home">
+<header class="frame">
+<a class="brand" aria-label="Lono" href="index.html">Lono</a>
+<nav aria-label="Main">
+<a href="index.html" aria-current="page">Home</a>
+<a href="projects.html">Projects</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+<main>
+<h1>
+<a href="projects.html">
+<svg class="cover" viewBox="0 0 1920 956" role="img" aria-label="Web Developer Portfolio" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#f8eaca" d="M156 300H300V334H324V470H300V504H204V606H156ZM204 368V436H276V368ZM372 300H492V334H516V572H492V606H372V572H348V334H372ZM396 368V538H468V368ZM540 300H684V334H708V470H684V504H660V538H684V572H708V606H660V572H636V538H612V504H588V606H540ZM588 368V436H660V368ZM1140 300H1260V334H1284V572H1260V606H1140V572H1116V334H1140ZM1164 368V538H1236V368ZM1308 300H1356V538H1476V606H1308ZM1500 300H1548V606H1500ZM1596 300H1716V334H1740V572H1716V606H1596V572H1572V334H1596ZM1620 368V538H1692V368Z"/>
+  <image href="assets/portrait-grid.png" x="330" y="32" width="1236.48" height="977.04"/>
+  <path d="M540 300H684V334H708V470H684V504H660V538H684V572H708V606H660V572H636V538H612V504H588V606H540ZM588 368V436H660V368ZM732 300H900V368H828V606H780V368H732ZM924 300H1092V368H972V436H1068V504H972V606H924ZM1140 300H1260V334H1284V572H1260V606H1140V572H1116V334H1140ZM1164 368V538H1236V368Z" stroke="#f8eaca" stroke-width="3.5" stroke-opacity=".88" fill="none"/>
+  <path class="cover-label" fill="#f8eaca" d="M156 155H162V170H165V167H168V170H171V155H177V182H171V179H168V176H165V179H162V182H156ZM183 155H204V161H189V167H201V170H189V176H204V182H183ZM210 155H228V158H231V167H228V170H231V179H228V182H210ZM216 161V167H225V161ZM216 170V176H225V170ZM255 155H270V158H273V161H276V176H273V179H270V182H255ZM261 161V176H267V173H270V164H267V161ZM282 155H303V161H288V167H300V170H288V176H303V182H282ZM309 155H315V170H318V176H321V170H324V155H330V170H327V176H324V179H321V182H318V179H315V176H312V170H309ZM336 155H357V161H342V167H354V170H342V176H357V182H336ZM363 155H369V176H384V182H363ZM393 155H408V158H411V179H408V182H393V179H390V158H393ZM396 161V176H405V161ZM417 155H435V158H438V170H435V173H423V182H417ZM423 161V167H432V161ZM444 155H465V161H450V167H462V170H450V176H465V182H444ZM471 155H489V158H492V170H489V173H486V176H489V179H492V182H486V179H483V176H480V173H477V182H471ZM477 161V167H486V161Z"/>
+  <path class="cover-left" d="M538 169H664" stroke="#b6ad98" stroke-width="2"/>
+  <path d="M1244 169H1747" stroke="#b6ad98" stroke-width="2"/>
+  <path fill="#f8eaca" d="M1727 147h4v4h4v4h4v4h4v4h4v4h4v4h-4v4h-4v4h-4v4h-4v4h-4v4h-4v-4h4v-4h4v-4h4v-4h4v-4h-44v-4h44v-4h-4v-4h-4v-4h-4v-4h-4z"/>
+</svg>
+</a>
+</h1>
+<section class="frame" id="projects">
+<div class="rule">
+<h2>Selected projects</h2>
+<a class="action" href="projects.html">View all</a>
+</div>
+<div class="tiles">
+<a href="projects.html#booking">
+<img src="assets/booking.webp" alt="">
+<h3>BookingPro</h3>
+<p>Online booking</p>
+</a>
+<a href="projects.html#agency">
+<img class="agency-preview" src="assets/agency.webp" alt="ПРОЕКТ — Event agency website">
+<h3>ПРОЕКТ</h3>
+<p>Event agency</p>
+</a>
+<a href="projects.html#svoe-mesto">
+<img src="assets/svoe-mesto.png" alt="">
+<h3 lang="ru">Своё место</h3>
+<p>Telegram booking bot</p>
+</a>
+</div>
+</section>
+<section class="frame intro">
+<div>
+<div class="rule">
+<h2>About</h2>
+</div>
+<h3 class="display">I’m Lono, a web developer. <br>I build useful, reliable<br> digital products.</h3>
+<p>I build websites, booking systems and Telegram bots that help small teams manage their day.</p>
+<a class="action" href="about.html">More about me</a>
+</div>
+<img src="assets/seated.svg" width="51" height="71" alt="Lono working on a laptop" class="mascot">
+</section>
+<section class="frame" id="skills" aria-labelledby="skills-title">
+      <div class="rule">
+<h2 id="skills-title">Skills &amp; Services</h2>
+</div>
+      <ul>
+        <li>
+<span>Web Development</span>
+</li>
+        <li>Frontend</li>
+        <li>Backend</li>
+        <li>
+<span>Telegram Bots</span>
+</li>
+        <li>
+<span>UI Systems</span>
+</li>
+        <li>Automation</li>
+      </ul>
+    </section>
+<section class="frame end">
+<div class="rule">
+<h2>Contact</h2>
+</div>
+<div>
+<h3 class="display">Let’s build something together.</h3>
+<a class="action" href="contact.html">Get in touch</a>
+</div>
+</section>
+
+</main>
+<footer class="frame">
+<p>Lono — Web Developer</p>
+<nav aria-label="Footer">
+<a href="index.html" aria-current="page">Home</a>
+<a href="projects.html">Projects</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</footer>
+</body>
+</html>
